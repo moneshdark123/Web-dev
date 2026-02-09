@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cart</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{font-family:Poppins,sans-serif;background:#f4f6f8;padding:20px}
+header{background:#0d6efd;color:white;padding:15px;display:flex;justify-content:space-between}
+.item{background:white;padding:15px;border-radius:8px;margin:10px 0}
+button{background:red;color:white;border:none;padding:8px;cursor:pointer}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>SmartPhone</h2>
+<nav>
+<a href="index.html" style="color:white">Home</a>
+</nav>
+</header>
+
+<h2>My Cart</h2>
+<div id="cart"></div>
+
+<script>
+const cartDiv=document.getElementById("cart");
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+
+if(cart.length===0){
+ cartDiv.innerHTML="<p>Your cart is empty</p>";
+}
+
+cart.forEach((c,i)=>{
+ cartDiv.innerHTML+=`
+ <div class="item">
+ <h3>${c.name}</h3>
+ <p>${c.price}</p>
+ <p><b>Name:</b> ${c.customer}</p>
+ <p><b>Phone:</b> ${c.phone}</p>
+ <p><b>Address:</b> ${c.address}</p>
+ <button onclick="remove(${i})">Remove</button>
+ </div>`;
+});
+
+function remove(i){
+ cart.splice(i,1);
+ localStorage.setItem("cart",JSON.stringify(cart));
+ location.reload();
+}
+</script>
+
+</body>
+</html>

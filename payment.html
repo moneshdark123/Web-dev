@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Payment</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{font-family:Poppins,sans-serif;background:#f4f6f8;padding:20px;text-align:center}
+.container{background:white;max-width:400px;margin:auto;padding:20px;border-radius:10px}
+img{width:120px;margin:20px 0}
+button{background:#1a73e8;color:white;border:none;padding:12px;width:100%;cursor:pointer}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Payment</h2>
+<p id="product"></p>
+<p id="price"></p>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Google_Pay_%28GPay%29_Logo.svg" alt="GPay">
+
+<button onclick="pay()">Pay with GPay</button>
+</div>
+
+<script>
+const order=JSON.parse(localStorage.getItem("buyNowOrder"));
+
+product.innerText="Product: "+order.name;
+price.innerText="Amount: "+order.price;
+
+function pay(){
+ alert("Payment successful via GPay 🎉");
+ localStorage.removeItem("buyNowOrder");
+ location.href="index.html";
+}
+</script>
+
+</body>
+</html>

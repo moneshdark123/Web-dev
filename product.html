@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Product</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{font-family:Poppins,sans-serif;background:#f4f6f8;padding:20px}
+header{background:#0d6efd;color:white;padding:15px;display:flex;justify-content:space-between}
+.container{background:white;max-width:600px;margin:auto;padding:20px;border-radius:10px}
+img{width:100%;height:250px;object-fit:contain}
+button,input,textarea{width:100%;padding:10px;margin-top:10px}
+#showBtn{background:#ff9900;color:black;font-weight:600;border:none}
+#cartBtn{background:#28a745;color:white;border:none}
+#buyBtn{background:#ff5722;color:white;border:none}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>SmartPhone</h2>
+<nav>
+<a href="index.html" style="color:white">Home</a>
+<a href="cart.html" style="color:white;margin-left:10px">Cart</a>
+</nav>
+</header>
+
+<div class="container">
+<img id="img">
+<h2 id="name"></h2>
+<h3 id="price"></h3>
+
+<button id="showBtn" onclick="showForm()">Add Address</button>
+
+<div id="form" style="display:none">
+<input id="custName" placeholder="Full Name">
+<textarea id="custAddress" placeholder="Delivery Address"></textarea>
+<input id="custPhone" placeholder="Phone Number">
+
+<button id="cartBtn" onclick="addToCart()">Add to Cart</button>
+<button id="buyBtn" onclick="buyNow()">Buy Now</button>
+</div>
+</div>
+
+<script>
+const p=new URLSearchParams(location.search);
+name.innerText=p.get("name");
+price.innerText=p.get("price");
+img.src=p.get("img");
+
+function showForm(){
+ form.style.display="block";
+ showBtn.style.display="none";
+}
+
+function validate(){
+ if(!custName.value||!custAddress.value||custPhone.value.length<10){
+  alert("Please fill all delivery details");
+  return false;
+ }
+ return true;
+}
+
+function addToCart(){
+ if(!validate()) return;
+
+ let cart=JSON.parse(localStorage.getItem("cart"))||[];
+ cart.push({
+  name:p.get("name"),
+  price:p.get("price"),
+  img:p.get("img"),
+  customer:custName.value,
+  address:custAddress.value,
+  phone:custPhone.value
+ });
+
+ localStorage.setItem("cart",JSON.stringify(cart));
+ alert("Added to cart");
+ location.href="cart.html";
+}
+
+function buyNow(){
+ if(!validate()) return;
+
+ const order={
+  name:p.get("name"),
+  price:p.get("price"),
+  customer:custName.value
+ };
+
+ localStorage.setItem("buyNowOrder",JSON.stringify(order));
+ location.href="payment.html";
+}
+</script>
+
+</body>
+</html>
